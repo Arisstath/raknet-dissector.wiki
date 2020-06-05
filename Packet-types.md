@@ -1,0 +1,44 @@
+This is a list of the different packet types, along with their explanations.
+
+- ID_OPEN_CONNECTION_REQUEST_1: A client wants to initiate a new connection with the server. These packets contain a long padding of zero bytes, which RakNet uses as a mechanism for path MTU (maximum transmission unit, maximum packet length) discovery. If a connection can't be established with a long padding, RakNet will try to downgrade to a smaller MTU.
+- ID_OPEN_CONNECTION_REPLY_1: The server responds to a client's connection attempt, indicating that the client should continue.
+- ID_OPEN_CONNECTION_REQUEST_2: A client responds to the server, telling what IP address it is connecting to as well as indicating version-specific "capabilities".
+- ID_OPEN_CONNECTION_REPLY_2: The server responds to the client, informing the client of its own capabilities.
+- ID_CONNECTION_REQUEST: The client transitions into "reliable" communication mode, which means that it will expect acknowledgement packets from the server (except for ID_PHYSICS packets). The packet contains a "password" which is used to identify whether the client is Roblox Player or Studio.
+- ID_CONNECTION_ACCEPTED: The server acknowledges the client's connection.
+- ID_NEW_INCOMING_CONNECTION: The last RakNet internal handshake packet. The client informs the server that it has established and confirmed a new connection, with the server.
+- ID_CONNECTED_PING/ID_CONNECTED_PONG: RakNet internal packets transmitted periodically after the initial handshake. They are used to detect lost connections and measure network latency.
+- ID_PROTOCOL_SYNC: The first Roblox-specific packet. The client sends to the server basic information about the user who is about to join, and a key which is to be used for signing LocalScripts. The client also requests the values of several FFlags. This packet is encrypted with AES using a static key.
+- ID_PLACEID_VERIFICATION: Exact purpose unknown. I believe this is used for checking if the user is allowed to teleport from the specified place.
+- ID_SUBMIT_TICKET: The client sends authentication data to the server, to tell the server which user is joining. The packet also contains several obfuscation measures to prevent bots and cheaters from spoofing it or pretending to join on a different platform. The packet is encrypted using a dynamically derived key.
+- ID_PREFERRED_SPAWN_NAME: Probably used by TeleportService::TeleportToSpawnByName.
+- ID_DICTIONARY_FORMAT: The server responds to ID_PROTOCOL_SYNC, resolving the FFlags.
+- ID_NEW_SCHEMA: The server tells the client about the network schema, that is, all classes, properties and events as well an enum types. This packet is compressed using Zstd.
+- ID_LUAU_CHALLENGE: The server sends Luau bytecode to the client to be executed. The client responds with an integer value returned from the bytecode. This packet is used to prevent botting.
+- ID_SET_GLOBALS: The server tells the client about basic policies on the game, such as whether Streaming is enabled or third party asset sales should be permitted. The server also assigns a PeerId to the client and tells it about the internal IDs of replicated services (top replication containers).
+- ID_PHYSICS: This packet is sent with a timestamp header, which Sala transparently ignores. These packets replicate the CFrame, linear and angular velocities of parts and assemblies.
+- ID_TOUCH: Replicates a Touched/TouchEnded event.
+- ID_CLUSTER: Sends a cluster of Terrain to the client.
+- ID_CHAT_ALL: Replicates a Chatted event.
+- ID_REQUEST_STATS: The client requests performance stats from the server, for the developer console.
+- ID_KICK_MESSAGE: The server tells the client it was kicked, specifying a kick message.
+- ID_DATA: These packets are containers of smaller packets which handle the rest of replication.
+  - ID_REPLIC_PING: Sent by both the client and server. Used to measure the ping time that is shown in Performance stats. The client also reports FPS and other stats through these packets.
+  - ID_REPLIC_PONG: Response to ID_REPLIC_PING, indicating when the ping packet was received.
+  - ID_REPLIC_NEW_INSTANCE: Replicates a new instance that has been inserted as a descendant of one of the top replication containers. The packets contain the network ID, class, properties and parent ID of the instance.
+  - ID_REPLIC_DELETE_INSTANCE: Replicates an instance deletion. When sent by the client, it requests an instance to be deleted.
+  - ID_REPLIC_PROP: Replicates a property being changed (including Parent). May include a version to prevent race conditions (?).
+  - ID_REPLIC_EVENT: Replicates an event being fired.
+  - ID_REPLIC_JOIN_DATA: A Zstd-compressed container of new instances, similar to ID_REPLIC_NEW_INSTANCE. The difference is that ID_REPLIC_JOIN_DATA sends a snapshot of instances when the player joins, and ID_REPLIC_NEW_INSTANCE replicates *changes* to those instances and their children after the snapshot has been made.
+  - ID_REPLIC_ROCKY: Various anti-cheat measures.
+  - ID_REPLIC_CFRAME_ACK: Indicates that a CFrame property change has been acknowledged by the client. This is to prevent race conditions (?).
+  - ID_REPLIC_UPDATE_CLIENT_QUOTA: The client tells the server when its allocated memory quota for streaming changes.
+  - ID_REPLIC_STREAM_DATA: The server sends the client a nearby region when streaming is enabled, similarly to ID_REPLIC_JOIN_DATA.
+  - ID_REPLIC_REGION_REMOVAL: A region of instances is removed due to exiting the player's streaming radius.
+  - ID_REPLIC_INSTANCE_REMOVAL: Unkown usage. Seems to be related to Streaming.
+  - ID_REPLIC_TAG: Tag 12 indicates that ReplicatedFirst replication is finished. Tag 13 indicates that join data snapshot replication is finished
+  - ID_REPLIC_STATS: The server sends developer console performance stats to the client when the developer console is opened.
+  - ID_REPLIC_HASH: The client periodically sends hashes of memory regions to the server in order to prevent cheating.
+  - ID_REPLIC_ATOMIC: Ends an atomic replication transfer, setting the the Parent property of the transferred root instance to a non-nil value.
+  - ID_REPLIC_STREAM_DATA_INFO: Sends a value with an unknown purpose, indicating something about a streamed region.
+- ID_DISCONNECTION_NOTIFICATION: Notifies the client or server of a disconnection, indicating a specific reason.
