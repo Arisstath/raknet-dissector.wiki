@@ -17,4 +17,17 @@ Note that, at the moment, the custom server only provides very basic functionali
 6. Go to the "Test" tab in Studio, and make sure that "Clients and Servers" has the following configuration:
 ![image](https://user-images.githubusercontent.com/6651822/83965904-b52bfc00-a8bf-11ea-920b-3f6be00780a3.png)
 7. Click on "Start" under "Clients and Servers".
-8. Roblox Studio should connect to the server (currently broken due to Roblox updates).
+8. Roblox Studio should connect to the server and allow you to move the camera around using the keyboard. Controls:
+
+```
+	R move up
+	F move down
+		                         ^ move forward
+		                         W
+		         rotate left < A S D > rotate right
+		                         v move backward
+		                         ^ higher move speed
+		                         I
+		lower rotation speed < J K L > higher rotation speed
+		                         v lower move speed
+```
