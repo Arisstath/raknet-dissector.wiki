@@ -21,6 +21,9 @@ Right-click a packet in the list to open it in a new window.
 This will be very useful if you want to make use of the schema while looking at an ID_DATA packet.
 ![image](https://user-images.githubusercontent.com/6651822/83862448-a06a2f80-a72a-11ea-8dd6-2e44958b7479.png)
 
+## Help with WinDivert performance
+If you just want to use WinDivert without looking at the packets, you can prevent the packet list view from updating by clicking the "pause" button on both tabs after Roblox has loaded. This will keep WinDivert running in the background without cluttering the displayed packet lists.
+
 ## Different colors in the packet list
 Yellow packets are out-of-order or incomplete packets. When packets are duplicated on the network level or sent more than once by the client or server, the later versions may show up as yellow in the packet list. Large packets may also be split before being transmitted on the network. Incomplete split packets will appear yellow in Sala, until they are completely received and reconstructed. Yellow packets are common and normal.
 
