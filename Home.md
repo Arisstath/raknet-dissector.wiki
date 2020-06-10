@@ -1,1 +1,1 @@
-Welcome to the roblox-dissector wiki!
+Welcome to the roblox-dissector wiki! Please check the sidebar to get help for using Sala.
