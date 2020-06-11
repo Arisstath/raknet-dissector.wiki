@@ -6,7 +6,7 @@ Before compiling Sala, you must set up the compilation environment properly.
 3. Open a terminal by going to Start Menu -> Qt -> Qt 5.12.* (MinGW * 64-bit).
 4. Install therecipe's Qt bindings by running this in a terminal: `go get github.com/therecipe/qt/cmd/...`.
 5. Run `qtsetup check`, ensuring that `QT_VERSION` is the same your installed Qt version (e.g. `5.12.2`) and `QT_DIR` points at the Qt installation directory (this directory should contain `MaintenanceTool.exe` among other things).
-6. Run `qtsetup` to install the Qt bindings for Go.
+6. Run `qtsetup` to install the Qt bindings for Go. The "test" phase may fail at `examples/widgets/textedit`. This is normal, because the test case targets a different Qt version.
 7. Download the Sala source using Go in a terminal: `go get -d -u -v github.com/gskartwii/roblox-dissector/...`.
 
 ## Compiling the source after setup
