@@ -1,4 +1,4 @@
-This is a list of the different packet types, along with their explanations.
+This is a list of the different packet types, along with their explanations. `C->S`: client to server, `S->C`: server to client, `BIDI`: bidirectional (i.e. both)
 
 - [C->S] 0x05 ID_OPEN_CONNECTION_REQUEST_1: A client wants to initiate a new connection with the server. These packets contain a long padding of zero bytes, which RakNet uses as a mechanism for path MTU (maximum transmission unit, maximum packet length) discovery. If a connection can't be established with a long padding, RakNet will try to downgrade to a smaller MTU.
 - [S->C] 0x06 ID_OPEN_CONNECTION_REPLY_1: The server responds to a client's connection attempt, indicating that the client should continue.
