@@ -11,13 +11,12 @@ When capturing packets, be it with Sala live capture or an external program, it 
 1. Start Sala
 2. Go to Capture -> From live interface... (or press Ctrl+L).
 3. Choose the correct interface. If you're not sure which one to pick, you can try each of them separately to see which one yields packets.
-![image](https://user-images.githubusercontent.com/6651822/83861465-4a48bc80-a729-11ea-972a-08b5c12c27c0.png)
+![image](https://user-images.githubusercontent.com/6651822/90979615-f0ed6e00-e55e-11ea-860c-6e4d2ffec626.png)
 4. Click "Capture".
 5. Click "Play" on a Roblox game.
 6. Wait for the game to load, and do the actions you wish to capture.
 7. Click the Stop button (or press Ctrl+T) in Sala.
-8. You can now view the packets:
-![image](https://user-images.githubusercontent.com/6651822/83861643-85e38680-a729-11ea-9321-f4f845adda1f.png)
+8. You can now view the packets.
 
 ## Capturing packets with Wireshark
 
@@ -31,5 +30,4 @@ When capturing packets, be it with Sala live capture or an external program, it 
 ![image](https://user-images.githubusercontent.com/6651822/83860921-97785e80-a728-11ea-92f2-f49fd7d46673.png)
 7. Start Sala.
 8. Go to Capture -> From file... (or press Ctrl+O) and open the file that was saved from Wireshark.
-9. You can now view the packets:
-![image](https://user-images.githubusercontent.com/6651822/83861223-fe961300-a728-11ea-996f-71f14690b893.png)
+9. You can now view the packets.
