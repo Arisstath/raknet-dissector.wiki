@@ -8,7 +8,7 @@
 
 ## Setup for WinDivert
 
-You may also want to use an additional compilation flag for WinDivert support: `-tags=divert`. In that case, you must download the [WinDivert binary packages](https://reqrypt.org/windivert.html) (the A option will most likely work). You must also download the appropriate dependencies: `go get -d -v -tags=divert github.com/Gskartwii/roblox-dissector/...` When compiling for the first time, copy `x64\WinDivert.dll` to `%GOPATH%\src\github.com\Gskartwii\windivert-go\` and rename it to `libwindivert.dll`. Also copy `x64\WinDivert.dll` and `x64\WinDivert64.sys` to `%GOPATH%\src\github.com\Gskartwii\roblox-dissector\` (without renaming them).
+You may also want to use an additional compilation flag for WinDivert support: `-tags=divert`. In that case, you must download the [WinDivert binary packages](https://reqrypt.org/windivert.html) (the A option will most likely work). You must also download the appropriate dependencies: `go get -d -v -tags=divert github.com/Gskartwii/roblox-dissector` When compiling for the first time, copy `x64\WinDivert.dll` to `%GOPATH%\src\github.com\Gskartwii\windivert-go\` and rename it to `libwindivert.dll`. Also copy `x64\WinDivert.dll` and `x64\WinDivert64.sys` to `%GOPATH%\src\github.com\Gskartwii\roblox-dissector\` (without renaming them).
 
 ## Compiling Sala after the setup
 1. Start "MSYS MinGW 64-bit" from Start Menu.
